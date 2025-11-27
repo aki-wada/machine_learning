@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NNC風 UI モック</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #0f1628;
+      --panel-2: #111a30;
+      --accent: #3fa9f5;
+      --accent-2: #10b981;
+      --text: #e5e7eb;
+      --muted: #93a3b8;
+      --border: #1f2a40;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(63,169,245,0.08), transparent 35%),
+                  radial-gradient(circle at 80% 0%, rgba(16,185,129,0.08), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--text);
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+    }
+    .tab {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 120ms ease;
+    }
+    .tab.active {
+      background: linear-gradient(120deg, #3fa9f5, #10b981);
+      color: #0b1220;
+      border-color: transparent;
+    }
+    .shell {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 250px 1fr 320px;
+      grid-template-rows: 1fr 220px;
+      grid-template-areas:
+        "sidebar canvas props"
+        "sidebar logs props";
+      gap: 12px;
+      padding: 12px;
+    }
+    .view { display: none; height: 100%; }
+    .view.active { display: block; }
+    .panel {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .sidebar { grid-area: sidebar; }
+    .canvas { grid-area: canvas; }
+    .props { grid-area: props; }
+    .logs { grid-area: logs; }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    .tree {
+      margin-top: 6px;
+      display: grid;
+      gap: 6px;
+    }
+    .tree-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .badge {
+      background: rgba(63,169,245,0.15);
+      color: var(--text);
+      border: 1px solid rgba(63,169,245,0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .canvas-inner {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+    }
+    .wires {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .wire {
+      stroke: rgba(63,169,245,0.7);
+      stroke-width: 2;
+      fill: none;
+      filter: drop-shadow(0 0 6px rgba(63,169,245,0.5));
+    }
+    .node {
+      position: absolute;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-width: 120px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    }
+    .node h4 {
+      margin: 0 0 4px;
+      font-size: 13px;
+    }
+    .node .muted { font-size: 11px; }
+    .floating-tip {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(15,22,40,0.8);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .props .form {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+    input, select {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .btn {
+      background: linear-gradient(120deg, #3fa9f5, #10b981);
+      color: #0b1220;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+      box-shadow: 0 10px 20px rgba(63,169,245,0.25);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .logs pre {
+      flex: 1;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      color: #e5e7eb;
+      font-family: "SFMono-Regular","Consolas","Liberation Mono",monospace;
+      font-size: 12px;
+      overflow: auto;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Neural Network Console モック</div>
+    <div class="tabs">
+      <div class="tab active" data-view="network">Network</div>
+      <div class="tab" data-view="dataset">Dataset</div>
+      <div class="tab" data-view="training">Training</div>
+      <div class="tab" data-view="monitor">Monitor</div>
+    </div>
+  </header>
+
+  <div class="view active" data-view="network">
+    <div class="shell">
+      <div class="panel sidebar">
+        <h3>プロジェクト / データセット</h3>
+        <div class="muted">左ペイン: プロジェクトとデータセットの管理</div>
+        <div class="tree">
+          <div class="tree-item">CIFAR-10 <span class="badge">dataset</span></div>
+          <div class="tree-item">ResNet-18 <span class="badge">network</span></div>
+          <div class="tree-item">Augment v1 <span class="badge">preset</span></div>
+        </div>
+      </div>
+
+      <div class="panel canvas">
+        <h3>ネットワークエディタ</h3>
+        <div class="muted">中央キャンバス: レイヤーを配置して接続</div>
+        <div class="canvas-inner">
+          <svg class="wires" aria-hidden="true"></svg>
+          <div class="node" style="top:40px; left:40px;" data-node="input">
+            <h4>Input(32x32x3)</h4>
+            <div class="muted">Tensor</div>
+          </div>
+          <div class="node" style="top:140px; left:200px;" data-node="conv">
+            <h4>Conv 3x3</h4>
+            <div class="muted">64 ch, stride 1</div>
+          </div>
+          <div class="node" style="top:260px; left:360px;" data-node="res">
+            <h4>Residual Block</h4>
+            <div class="muted">BasicBlock x2</div>
+          </div>
+          <div class="node" style="top:140px; left:520px;" data-node="gap">
+            <h4>GlobalAvgPool</h4>
+            <div class="muted">1x1</div>
+          </div>
+          <div class="node" style="top:40px; left:680px;" data-node="fc">
+            <h4>FC</h4>
+            <div class="muted">10 classes</div>
+          </div>
+          <div class="floating-tip">ドラッグでノード移動 / タブ切替は見た目のみ</div>
+        </div>
+      </div>
+
+      <div class="panel props">
+        <h3>レイヤープロパティ</h3>
+        <div class="muted">右ペイン: 選択中レイヤーの設定編集</div>
+        <div class="form">
+          <div>
+            <label>レイヤー名</label>
+            <input value="Conv 3x3" />
+          </div>
+          <div>
+            <label>チャネル</label>
+            <input type="number" value="64" />
+          </div>
+          <div>
+            <label>カーネル / ストライド</label>
+            <input value="3 / 1" />
+          </div>
+          <div>
+            <label>活性化</label>
+            <select>
+              <option>ReLU</option>
+              <option>LeakyReLU</option>
+              <option>GELU</option>
+            </select>
+          </div>
+          <div>
+            <label>正則化</label>
+            <select>
+              <option>BatchNorm</option>
+              <option>LayerNorm</option>
+              <option>None</option>
+            </select>
+          </div>
+          <div>
+            <label>メモ</label>
+            <input placeholder="備考を入力" />
+          </div>
+          <button class="btn">変更を適用</button>
+        </div>
+      </div>
+
+      <div class="panel logs">
+        <h3>モニタ / ログ</h3>
+        <div class="muted">下部ペイン: 学習の進捗やログ確認</div>
+        <pre>
+Epoch 1/20 | Train Loss: 1.92 | Acc: 29.8%
+Epoch 2/20 | Train Loss: 1.51 | Acc: 44.5%
+Epoch 3/20 | Train Loss: 1.21 | Acc: 57.3%
+Val Loss: 0.95 | Acc: 68.2% | Saved best model...
+        </pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" data-view="dataset">
+    <div class="shell" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; height:100%;">
+      <div class="panel">
+        <h3>Dataset 情報</h3>
+        <div class="muted">CIFAR-10 (train 50k / test 10k), 32x32, 10 classes</div>
+        <div style="margin-top:12px; line-height:1.5;">
+          - 正規化: mean (0.4914, 0.4822, 0.4465), std (0.2470, 0.2435, 0.2616)<br />
+          - Augmentation: RandomCrop(32, padding=4), RandomHorizontalFlip<br />
+          - バッチサイズ / ワーカーは train スクリプトの引数で設定
+        </div>
+      </div>
+      <div class="panel">
+        <h3>サンプルクラス</h3>
+        <div class="muted">airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck</div>
+        <div style="margin-top:12px; line-height:1.5;">
+          検証分割: train 45k / val 5k（固定シード 42）<br />
+          データパス: <code>data/</code> 配下に自動ダウンロード
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" data-view="training">
+    <div class="shell" style="display:grid; grid-template-columns: 2fr 1fr; gap:16px; height:100%;">
+      <div class="panel">
+        <h3>トレーニング設定</h3>
+        <div class="muted">train_cifar10.py の主要パラメータ例</div>
+        <div style="margin-top:12px; line-height:1.6;">
+          - デバイス: mps → cuda → cpu 自動選択<br />
+          - エポック: 20<br />
+          - Optimizer: SGD (lr 0.1, momentum 0.9, weight_decay 5e-4) または Adam<br />
+          - Scheduler: StepLR(step_size=30, gamma=0.1)<br />
+          - 保存: Val Acc 最大の state_dict を <code>models/cifar10_resnet18.pth</code>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>実行コマンド例</h3>
+        <pre style="background:#0b1220; border:1px solid var(--border); border-radius:8px; padding:10px; color:var(--text);">
+python src/train_cifar10.py --data-dir ./data --epochs 20 --batch-size 128 --lr 0.1 --optimizer sgd
+        </pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" data-view="monitor">
+    <div class="shell" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; height:100%;">
+      <div class="panel">
+        <h3>ログビュー</h3>
+        <div class="muted">学習ログの例 (logs/training.log)</div>
+        <pre style="background:#0b1220; border:1px solid var(--border); border-radius:8px; padding:10px; color:var(--text); height:100%; overflow:auto;">
+2024-11-27 10:00:01 [INFO] Epoch 001 | Train Loss: 1.92 Acc: 29.8% | Val Loss: 1.65 Acc: 35.0%
+2024-11-27 10:00:35 [INFO] Epoch 002 | Train Loss: 1.51 Acc: 44.5% | Val Loss: 1.32 Acc: 52.1%
+2024-11-27 10:01:10 [INFO] Saved new best model to models/cifar10_resnet18.pth
+        </pre>
+      </div>
+      <div class="panel">
+        <h3>評価結果</h3>
+        <div class="muted">eval_cifar10.py の出力例</div>
+        <div style="margin-top:12px; line-height:1.6;">
+          - テスト精度: 75.3%<br />
+          - Classification Report: precision / recall / f1 をクラス別に表示<br />
+          - 生成ファイル: logs/confusion_matrix.png, logs/misclassified.png
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // タブとビュー切り替え
+    const tabs = document.querySelectorAll(".tab");
+    const views = document.querySelectorAll(".view");
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const viewName = tab.getAttribute("data-view");
+        views.forEach(v => v.classList.toggle("active", v.getAttribute("data-view") === viewName));
+        drawWires(); // 再描画（ネットワークタブ以外では何も起きないが安全に呼ぶ）
+      });
+    });
+
+    // ノード間を SVG で接続
+    const connections = [
+      ["input", "conv"],
+      ["conv", "res"],
+      ["res", "gap"],
+      ["gap", "fc"],
+    ];
+
+    const canvas = document.querySelector(".canvas-inner");
+    const wires = document.querySelector(".wires");
+
+    function drawWires() {
+      const rect = canvas.getBoundingClientRect();
+      wires.innerHTML = "";
+      connections.forEach(([from, to]) => {
+        const a = document.querySelector(`[data-node="${from}"]`).getBoundingClientRect();
+        const b = document.querySelector(`[data-node="${to}"]`).getBoundingClientRect();
+        const startX = a.left - rect.left + a.width;
+        const startY = a.top - rect.top + a.height / 2;
+        const endX = b.left - rect.left;
+        const endY = b.top - rect.top + b.height / 2;
+        const midX = (startX + endX) / 2;
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${startX} ${startY} C ${midX} ${startY}, ${midX} ${endY}, ${endX} ${endY}`);
+        path.setAttribute("class", "wire");
+        wires.appendChild(path);
+      });
+    }
+
+    // ノードをドラッグで移動
+    document.querySelectorAll(".node").forEach(node => {
+      let dragging = false;
+      let offsetX = 0;
+      let offsetY = 0;
+      node.addEventListener("mousedown", (e) => {
+        dragging = true;
+        offsetX = e.offsetX;
+        offsetY = e.offsetY;
+        node.style.zIndex = 10;
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!dragging) return;
+        const x = e.clientX - canvas.getBoundingClientRect().left - offsetX;
+        const y = e.clientY - canvas.getBoundingClientRect().top - offsetY;
+        node.style.left = `${x}px`;
+        node.style.top = `${y}px`;
+        drawWires();
+      });
+      window.addEventListener("mouseup", () => {
+        dragging = false;
+        node.style.zIndex = 1;
+      });
+    });
+
+    window.addEventListener("resize", drawWires);
+    drawWires();
+  </script>
+</body>
+</html>

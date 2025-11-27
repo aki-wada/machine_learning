@@ -1,0 +1,179 @@
+2025-11-27 11:27:26,013 [INFO] Hyperparams: TrainConfig(epochs=20, batch_size=128, lr=0.1, optimizer='sgd', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 11:27:26,013 [INFO] Using device: mps
+2025-11-27 11:29:52,337 [INFO] Epoch 001 | Train Loss: 2.2079 Acc: 21.40% | Val Loss: 1.7480 Acc: 33.58%
+2025-11-27 11:29:52,453 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 33.58%)
+2025-11-27 11:31:09,698 [INFO] Epoch 002 | Train Loss: 1.5776 Acc: 40.60% | Val Loss: 1.5265 Acc: 44.38%
+2025-11-27 11:31:09,785 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 44.38%)
+2025-11-27 11:32:27,146 [INFO] Epoch 003 | Train Loss: 1.2825 Acc: 53.16% | Val Loss: 1.4072 Acc: 51.42%
+2025-11-27 11:32:27,220 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 51.42%)
+2025-11-27 11:33:44,755 [INFO] Epoch 004 | Train Loss: 1.0285 Acc: 63.40% | Val Loss: 1.0179 Acc: 63.66%
+2025-11-27 11:33:44,838 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 63.66%)
+2025-11-27 11:35:02,474 [INFO] Epoch 005 | Train Loss: 0.8702 Acc: 69.40% | Val Loss: 0.8029 Acc: 71.46%
+2025-11-27 11:35:02,567 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 71.46%)
+2025-11-27 11:36:20,584 [INFO] Epoch 006 | Train Loss: 0.7370 Acc: 74.14% | Val Loss: 0.7468 Acc: 73.34%
+2025-11-27 11:36:20,668 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 73.34%)
+2025-11-27 11:37:38,433 [INFO] Epoch 007 | Train Loss: 0.6427 Acc: 77.74% | Val Loss: 0.9318 Acc: 69.28%
+2025-11-27 11:38:56,891 [INFO] Epoch 008 | Train Loss: 0.5831 Acc: 80.17% | Val Loss: 0.6266 Acc: 78.16%
+2025-11-27 11:38:56,976 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 78.16%)
+2025-11-27 11:40:15,086 [INFO] Epoch 009 | Train Loss: 0.5407 Acc: 81.40% | Val Loss: 0.6741 Acc: 76.60%
+2025-11-27 11:41:32,969 [INFO] Epoch 010 | Train Loss: 0.5131 Acc: 82.51% | Val Loss: 0.6819 Acc: 77.04%
+2025-11-27 11:42:51,594 [INFO] Epoch 011 | Train Loss: 0.4896 Acc: 83.36% | Val Loss: 0.6877 Acc: 76.12%
+2025-11-27 11:44:09,225 [INFO] Epoch 012 | Train Loss: 0.4765 Acc: 83.63% | Val Loss: 0.8269 Acc: 73.50%
+2025-11-27 11:45:26,873 [INFO] Epoch 013 | Train Loss: 0.4496 Acc: 84.56% | Val Loss: 0.6987 Acc: 76.72%
+2025-11-27 11:46:45,045 [INFO] Epoch 014 | Train Loss: 0.4395 Acc: 85.02% | Val Loss: 0.6299 Acc: 79.64%
+2025-11-27 11:46:45,122 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 79.64%)
+2025-11-27 11:48:02,918 [INFO] Epoch 015 | Train Loss: 0.4278 Acc: 85.29% | Val Loss: 0.6775 Acc: 76.18%
+2025-11-27 11:49:21,339 [INFO] Epoch 016 | Train Loss: 0.4130 Acc: 86.02% | Val Loss: 0.5706 Acc: 81.08%
+2025-11-27 11:49:21,439 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 81.08%)
+2025-11-27 11:50:39,371 [INFO] Epoch 017 | Train Loss: 0.4014 Acc: 86.18% | Val Loss: 0.5759 Acc: 79.88%
+2025-11-27 11:51:57,222 [INFO] Epoch 018 | Train Loss: 0.3947 Acc: 86.46% | Val Loss: 0.5423 Acc: 80.50%
+2025-11-27 11:53:15,223 [INFO] Epoch 019 | Train Loss: 0.3874 Acc: 86.74% | Val Loss: 0.6811 Acc: 77.86%
+2025-11-27 11:54:32,493 [INFO] Epoch 020 | Train Loss: 0.3787 Acc: 86.98% | Val Loss: 0.4980 Acc: 83.20%
+2025-11-27 11:54:32,570 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 83.20%)
+2025-11-27 11:54:32,570 [INFO] Training complete. Best Val Acc: 83.20%
+2025-11-27 12:06:15,096 [INFO] Hyperparams: TrainConfig(epochs=2, batch_size=8, lr=0.1, optimizer='sgd', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 12:06:15,097 [INFO] Using device: mps
+2025-11-27 12:07:59,529 [INFO] Epoch 001 | Train Loss: 1.9782 Acc: 27.81% | Val Loss: 1.8714 Acc: 30.96%
+2025-11-27 12:07:59,620 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 30.96%)
+2025-11-27 12:09:42,525 [INFO] Epoch 002 | Train Loss: 1.6737 Acc: 38.27% | Val Loss: 1.4557 Acc: 47.54%
+2025-11-27 12:09:42,597 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 47.54%)
+2025-11-27 12:09:42,597 [INFO] Training complete. Best Val Acc: 47.54%
+2025-11-27 12:19:46,943 [INFO] Hyperparams: TrainConfig(epochs=10, batch_size=128, lr=0.1, optimizer='adamw', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 12:19:46,943 [INFO] Using device: mps
+2025-11-27 12:20:46,837 [INFO] Epoch 001 | Train Loss: 2.2236 Acc: 22.69% | Val Loss: 1.9087 Acc: 27.40%
+2025-11-27 12:20:46,937 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 27.40%)
+2025-11-27 12:21:39,548 [INFO] Epoch 002 | Train Loss: 1.7355 Acc: 33.95% | Val Loss: 1.6545 Acc: 39.02%
+2025-11-27 12:21:39,645 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 39.02%)
+2025-11-27 12:22:32,483 [INFO] Epoch 003 | Train Loss: 1.5653 Acc: 41.86% | Val Loss: 1.4617 Acc: 45.86%
+2025-11-27 12:22:32,566 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 45.86%)
+2025-11-27 12:23:25,304 [INFO] Epoch 004 | Train Loss: 1.4092 Acc: 48.35% | Val Loss: 1.3804 Acc: 51.54%
+2025-11-27 12:23:25,394 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 51.54%)
+2025-11-27 12:24:18,130 [INFO] Epoch 005 | Train Loss: 1.2426 Acc: 54.84% | Val Loss: 1.2743 Acc: 54.94%
+2025-11-27 12:24:18,209 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 54.94%)
+2025-11-27 12:25:10,996 [INFO] Epoch 006 | Train Loss: 1.1108 Acc: 59.78% | Val Loss: 1.1590 Acc: 58.80%
+2025-11-27 12:25:11,092 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 58.80%)
+2025-11-27 12:26:04,378 [INFO] Epoch 007 | Train Loss: 0.9943 Acc: 64.51% | Val Loss: 1.0782 Acc: 61.88%
+2025-11-27 12:26:04,454 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 61.88%)
+2025-11-27 12:26:57,324 [INFO] Epoch 008 | Train Loss: 0.8874 Acc: 68.27% | Val Loss: 0.8814 Acc: 69.68%
+2025-11-27 12:26:57,423 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 69.68%)
+2025-11-27 12:27:49,743 [INFO] Epoch 009 | Train Loss: 0.8058 Acc: 72.12% | Val Loss: 0.7826 Acc: 73.00%
+2025-11-27 12:27:49,830 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 73.00%)
+2025-11-27 12:28:41,994 [INFO] Epoch 010 | Train Loss: 0.7215 Acc: 75.33% | Val Loss: 0.8494 Acc: 71.56%
+2025-11-27 12:28:41,995 [INFO] Training complete. Best Val Acc: 73.00%
+2025-11-27 12:32:57,163 [INFO] Hyperparams: TrainConfig(epochs=2, batch_size=128, lr=0.1, optimizer='adam', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 12:32:57,163 [INFO] Using device: mps
+2025-11-27 12:34:16,876 [INFO] Epoch 001 | Train Loss: 2.2449 Acc: 21.52% | Val Loss: 2.4322 Acc: 13.74%
+2025-11-27 12:34:16,945 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 13.74%)
+2025-11-27 12:34:54,792 [INFO] Hyperparams: TrainConfig(epochs=2, batch_size=256, lr=0.1, optimizer='adamw', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 12:34:54,792 [INFO] Using device: mps
+2025-11-27 12:35:36,481 [INFO] Epoch 002 | Train Loss: 1.9237 Acc: 26.37% | Val Loss: 8.4431 Acc: 10.26%
+2025-11-27 12:35:36,481 [INFO] Training complete. Best Val Acc: 13.74%
+2025-11-27 12:36:20,504 [INFO] Epoch 001 | Train Loss: 2.8006 Acc: 9.98% | Val Loss: 2.3029 Acc: 10.44%
+2025-11-27 12:36:20,587 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 10.44%)
+2025-11-27 12:37:38,035 [INFO] Epoch 002 | Train Loss: 2.2574 Acc: 12.80% | Val Loss: 2.2553 Acc: 20.82%
+2025-11-27 12:37:38,110 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 20.82%)
+2025-11-27 12:37:38,111 [INFO] Training complete. Best Val Acc: 20.82%
+2025-11-27 12:42:00,511 [INFO] Hyperparams: TrainConfig(epochs=2, batch_size=512, lr=0.1, optimizer='adamw', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 12:42:00,511 [INFO] Using device: mps
+2025-11-27 12:44:13,076 [INFO] Epoch 001 | Train Loss: 3.0957 Acc: 13.44% | Val Loss: 2.1694 Acc: 18.82%
+2025-11-27 12:44:13,164 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 18.82%)
+2025-11-27 12:45:55,332 [INFO] Hyperparams: TrainConfig(epochs=2, batch_size=512, lr=0.1, optimizer='adamw', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 12:45:55,332 [INFO] Using device: mps
+2025-11-27 12:46:22,709 [INFO] Epoch 002 | Train Loss: 2.0023 Acc: 24.54% | Val Loss: 1.9599 Acc: 26.44%
+2025-11-27 12:46:22,807 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 26.44%)
+2025-11-27 12:46:22,807 [INFO] Training complete. Best Val Acc: 26.44%
+2025-11-27 12:48:08,749 [INFO] Epoch 001 | Train Loss: 3.1216 Acc: 10.23% | Val Loss: 2.3008 Acc: 11.06%
+2025-11-27 12:48:08,820 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 11.06%)
+2025-11-27 12:48:19,694 [INFO] Hyperparams: TrainConfig(epochs=2, batch_size=256, lr=0.1, optimizer='adamw', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 12:48:19,694 [INFO] Using device: mps
+2025-11-27 12:49:42,269 [INFO] Hyperparams: TrainConfig(epochs=2, batch_size=64, lr=0.1, optimizer='adamw', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 12:49:42,269 [INFO] Using device: mps
+2025-11-27 12:49:44,555 [INFO] Hyperparams: TrainConfig(epochs=2, batch_size=64, lr=0.1, optimizer='adamw', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 12:49:44,570 [INFO] Using device: mps
+2025-11-27 12:50:24,461 [INFO] Epoch 002 | Train Loss: 2.1213 Acc: 19.55% | Val Loss: 2.0644 Acc: 24.02%
+2025-11-27 12:50:24,581 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 24.02%)
+2025-11-27 12:50:24,581 [INFO] Training complete. Best Val Acc: 24.02%
+2025-11-27 12:50:44,480 [INFO] Epoch 001 | Train Loss: 2.7999 Acc: 10.28% | Val Loss: 2.2920 Acc: 12.42%
+2025-11-27 12:50:44,587 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 12.42%)
+2025-11-27 12:51:32,821 [INFO] Hyperparams: TrainConfig(epochs=2, batch_size=128, lr=0.1, optimizer='adamw', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 12:51:32,821 [INFO] Using device: mps
+2025-11-27 12:51:47,019 [INFO] Epoch 001 Batch 0050 | loss 2.3162 | running acc 9.16%
+2025-11-27 12:51:51,378 [INFO] Epoch 001 Batch 0100 | loss 2.2960 | running acc 9.57%
+2025-11-27 12:51:55,461 [INFO] Epoch 001 Batch 0150 | loss 2.2883 | running acc 10.02%
+2025-11-27 12:51:58,966 [INFO] Epoch 001 Batch 0200 | loss 2.2786 | running acc 10.24%
+2025-11-27 12:52:02,463 [INFO] Epoch 001 Batch 0250 | loss 2.0883 | running acc 11.76%
+2025-11-27 12:52:05,980 [INFO] Epoch 001 Batch 0300 | loss 2.0465 | running acc 13.12%
+2025-11-27 12:52:09,506 [INFO] Epoch 001 Batch 0350 | loss 2.0345 | running acc 14.40%
+2025-11-27 12:52:30,179 [INFO] Epoch 001 | Train Loss: 2.1938 Acc: 20.63% | Val Loss: 1.8378 Acc: 31.76%
+2025-11-27 12:52:30,272 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 31.76%)
+2025-11-27 12:52:32,563 [INFO] Epoch 001 | Train Loss: 2.1938 Acc: 20.63% | Val Loss: 1.8378 Acc: 31.76%
+2025-11-27 12:52:32,646 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 31.76%)
+2025-11-27 12:52:56,407 [INFO] Epoch 002 | Train Loss: 2.0894 Acc: 19.64% | Val Loss: 1.9557 Acc: 24.60%
+2025-11-27 12:52:56,560 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 24.60%)
+2025-11-27 12:52:56,560 [INFO] Training complete. Best Val Acc: 24.60%
+2025-11-27 12:53:11,326 [INFO] Epoch 001 | Train Loss: 2.4009 Acc: 14.42% | Val Loss: 1.9621 Acc: 24.84%
+2025-11-27 12:53:11,502 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 24.84%)
+2025-11-27 12:53:27,775 [INFO] Epoch 002 Batch 0050 | loss 1.9199 | running acc 26.36%
+2025-11-27 12:53:35,414 [INFO] Epoch 002 Batch 0100 | loss 1.8413 | running acc 26.96%
+2025-11-27 12:53:42,367 [INFO] Epoch 002 Batch 0150 | loss 1.8024 | running acc 27.47%
+2025-11-27 12:53:46,984 [INFO] Epoch 002 Batch 0200 | loss 1.9094 | running acc 28.29%
+2025-11-27 12:53:50,493 [INFO] Epoch 002 Batch 0250 | loss 1.6609 | running acc 29.41%
+2025-11-27 12:53:54,030 [INFO] Epoch 002 Batch 0300 | loss 1.6202 | running acc 30.33%
+2025-11-27 12:53:57,540 [INFO] Epoch 002 Batch 0350 | loss 1.6346 | running acc 31.17%
+2025-11-27 12:54:56,840 [INFO] Epoch 002 | Train Loss: 1.7816 Acc: 31.18% | Val Loss: 1.7727 Acc: 36.22%
+2025-11-27 12:54:56,911 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 36.22%)
+2025-11-27 12:54:56,911 [INFO] Training complete. Best Val Acc: 36.22%
+2025-11-27 12:55:14,464 [INFO] Epoch 002 | Train Loss: 1.7476 Acc: 33.60% | Val Loss: 1.6927 Acc: 38.50%
+2025-11-27 12:55:14,543 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 38.50%)
+2025-11-27 12:55:14,543 [INFO] Training complete. Best Val Acc: 38.50%
+2025-11-27 12:55:19,310 [INFO] Epoch 002 | Train Loss: 1.7476 Acc: 33.60% | Val Loss: 1.6927 Acc: 38.50%
+2025-11-27 12:55:19,393 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 38.50%)
+2025-11-27 12:55:19,393 [INFO] Training complete. Best Val Acc: 38.50%
+2025-11-27 13:04:05,468 [INFO] Hyperparams: TrainConfig(epochs=5, batch_size=128, lr=0.1, optimizer='adamw', weight_decay=0.0005, model_name='resnet18')
+2025-11-27 13:04:05,468 [INFO] Using device: mps
+2025-11-27 13:04:20,297 [INFO] Epoch 001 Batch 0050 | loss 2.3144 | running acc 9.39%
+2025-11-27 13:04:23,808 [INFO] Epoch 001 Batch 0100 | loss 2.2257 | running acc 10.69%
+2025-11-27 13:04:27,314 [INFO] Epoch 001 Batch 0150 | loss 2.0331 | running acc 13.64%
+2025-11-27 13:04:30,821 [INFO] Epoch 001 Batch 0200 | loss 1.9938 | running acc 15.80%
+2025-11-27 13:04:34,328 [INFO] Epoch 001 Batch 0250 | loss 1.9824 | running acc 17.37%
+2025-11-27 13:04:37,830 [INFO] Epoch 001 Batch 0300 | loss 1.9049 | running acc 18.71%
+2025-11-27 13:04:41,340 [INFO] Epoch 001 Batch 0350 | loss 2.0027 | running acc 19.85%
+2025-11-27 13:05:51,577 [INFO] Epoch 001 | Train Loss: 2.2966 Acc: 19.86% | Val Loss: 2.0912 Acc: 21.50%
+2025-11-27 13:05:51,651 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 21.50%)
+2025-11-27 13:06:04,446 [INFO] Epoch 002 Batch 0050 | loss 1.8962 | running acc 29.22%
+2025-11-27 13:06:07,954 [INFO] Epoch 002 Batch 0100 | loss 1.9148 | running acc 29.67%
+2025-11-27 13:06:11,464 [INFO] Epoch 002 Batch 0150 | loss 1.8433 | running acc 29.98%
+2025-11-27 13:06:14,966 [INFO] Epoch 002 Batch 0200 | loss 1.8997 | running acc 30.47%
+2025-11-27 13:06:18,467 [INFO] Epoch 002 Batch 0250 | loss 1.8565 | running acc 30.77%
+2025-11-27 13:06:21,965 [INFO] Epoch 002 Batch 0300 | loss 1.8188 | running acc 31.16%
+2025-11-27 13:06:25,484 [INFO] Epoch 002 Batch 0350 | loss 1.8707 | running acc 31.41%
+2025-11-27 13:07:35,577 [INFO] Epoch 002 | Train Loss: 1.8322 Acc: 31.40% | Val Loss: 1.8022 Acc: 33.28%
+2025-11-27 13:07:35,639 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 33.28%)
+2025-11-27 13:07:48,563 [INFO] Epoch 003 Batch 0050 | loss 1.9050 | running acc 33.84%
+2025-11-27 13:07:52,081 [INFO] Epoch 003 Batch 0100 | loss 1.7799 | running acc 34.01%
+2025-11-27 13:07:55,601 [INFO] Epoch 003 Batch 0150 | loss 1.5887 | running acc 34.44%
+2025-11-27 13:07:59,114 [INFO] Epoch 003 Batch 0200 | loss 1.5965 | running acc 34.46%
+2025-11-27 13:08:02,628 [INFO] Epoch 003 Batch 0250 | loss 1.6423 | running acc 34.88%
+2025-11-27 13:08:06,139 [INFO] Epoch 003 Batch 0300 | loss 1.6108 | running acc 35.28%
+2025-11-27 13:08:09,640 [INFO] Epoch 003 Batch 0350 | loss 1.5475 | running acc 35.59%
+2025-11-27 13:09:19,691 [INFO] Epoch 003 | Train Loss: 1.7228 Acc: 35.60% | Val Loss: 1.7557 Acc: 33.74%
+2025-11-27 13:09:19,768 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 33.74%)
+2025-11-27 13:09:32,452 [INFO] Epoch 004 Batch 0050 | loss 1.6997 | running acc 38.28%
+2025-11-27 13:09:35,948 [INFO] Epoch 004 Batch 0100 | loss 1.6608 | running acc 38.56%
+2025-11-27 13:09:39,452 [INFO] Epoch 004 Batch 0150 | loss 1.5838 | running acc 39.59%
+2025-11-27 13:09:42,962 [INFO] Epoch 004 Batch 0200 | loss 1.4834 | running acc 39.96%
+2025-11-27 13:09:46,494 [INFO] Epoch 004 Batch 0250 | loss 1.5608 | running acc 40.31%
+2025-11-27 13:09:50,023 [INFO] Epoch 004 Batch 0300 | loss 1.4305 | running acc 40.56%
+2025-11-27 13:09:53,539 [INFO] Epoch 004 Batch 0350 | loss 1.5447 | running acc 41.24%
+2025-11-27 13:11:03,600 [INFO] Epoch 004 | Train Loss: 1.5760 Acc: 41.30% | Val Loss: 1.5601 Acc: 42.88%
+2025-11-27 13:11:03,702 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 42.88%)
+2025-11-27 13:11:16,573 [INFO] Epoch 005 Batch 0050 | loss 1.4149 | running acc 46.03%
+2025-11-27 13:11:20,073 [INFO] Epoch 005 Batch 0100 | loss 1.4119 | running acc 46.71%
+2025-11-27 13:11:23,584 [INFO] Epoch 005 Batch 0150 | loss 1.2880 | running acc 47.42%
+2025-11-27 13:11:27,114 [INFO] Epoch 005 Batch 0200 | loss 1.2439 | running acc 47.92%
+2025-11-27 13:11:30,638 [INFO] Epoch 005 Batch 0250 | loss 1.2760 | running acc 48.28%
+2025-11-27 13:11:34,139 [INFO] Epoch 005 Batch 0300 | loss 1.4582 | running acc 48.60%
+2025-11-27 13:11:37,638 [INFO] Epoch 005 Batch 0350 | loss 1.2762 | running acc 49.04%
+2025-11-27 13:12:48,642 [INFO] Epoch 005 | Train Loss: 1.3846 Acc: 49.04% | Val Loss: 1.3816 Acc: 49.50%
+2025-11-27 13:12:48,726 [INFO] Saved new best model to models/cifar10_resnet18.pth (Val Acc: 49.50%)
+2025-11-27 13:12:48,726 [INFO] Training complete. Best Val Acc: 49.50%

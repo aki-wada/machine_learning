@@ -1,0 +1,17 @@
+{
+  "data_dir": "/Users/wadaakihiko/Desktop/wada_work/machine_learning/data",
+  "epochs": 2,
+  "batch_size": 128,
+  "lr": 0.1,
+  "weight_decay": 0.0005,
+  "optimizer": "adamw",
+  "seed": 42,
+  "model_name": "resnet18",
+  "model_out": "models/cifar10_resnet18.pth",
+  "log_file": "logs/training.log",
+  "num_workers": 5,
+  "no_crop": false,
+  "no_flip": true,
+  "log_interval": 50,
+  "run_name": null
+}
